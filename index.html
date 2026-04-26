@@ -1,1 +1,578 @@
-1
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud de Servicios | NEXO</title>
+    <meta name="description" content="Complete el formulario para solicitar una asesoría personalizada de NEXO.">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --naranja: #F28C38;
+            --naranja-oscuro: #d97706;
+            --negro: #1a1a1a;
+            --blanco: #ffffff;
+            --gris-oscuro: #333333;
+            --gris-medio: #666666;
+            --gris-claro: #f4f4f4;
+            --error: #e74c3c;
+            --borde: #ddd;
+            --sombra: 0 8px 24px rgba(0,0,0,0.08);
+            --transicion: all 0.3s ease;
+            --radio: 10px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #fff5eb 0%, #ffe8d6 100%);
+            color: var(--gris-oscuro);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        .form-container {
+            background: var(--blanco);
+            max-width: 700px;
+            width: 100%;
+            border-radius: 20px;
+            box-shadow: var(--sombra);
+            padding: 50px 40px;
+            transition: var(--transicion);
+        }
+
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .form-header img {
+            height: 50px;
+            margin-bottom: 15px;
+        }
+
+        .form-header h1 {
+            font-size: 2.2rem;
+            color: var(--negro);
+            margin-bottom: 10px;
+        }
+
+        .form-header p {
+            color: var(--gris-medio);
+            font-weight: 400;
+        }
+
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .progress-steps::before {
+            content: '';
+            position: absolute;
+            top: 14px;
+            left: 30px;
+            right: 30px;
+            height: 2px;
+            background: var(--borde);
+            z-index: 1;
+        }
+
+        .step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--gris-claro);
+            border: 2px solid var(--borde);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            transition: var(--transicion);
+        }
+
+        .step.active .step-number {
+            background: var(--naranja);
+            border-color: var(--naranja);
+            color: white;
+        }
+
+        .step-label {
+            font-size: 0.75rem;
+            color: var(--gris-medio);
+            font-weight: 500;
+        }
+
+        .form-section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .form-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+        }
+
+        label .required {
+            color: var(--error);
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--borde);
+            border-radius: var(--radio);
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+            transition: var(--transicion);
+            background: var(--blanco);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--naranja);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(242,140,56,0.15);
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transicion);
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--naranja);
+            color: white;
+            flex: 1;
+        }
+
+        .btn-primary:hover { background: var(--naranja-oscuro); }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--naranja);
+            color: var(--naranja);
+        }
+
+        .btn-outline:hover { background: var(--naranja); color: white; }
+
+        .conditional-fields {
+            background: var(--gris-claro);
+            padding: 20px;
+            border-radius: var(--radio);
+            margin-bottom: 20px;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 30px;
+            display: none;
+        }
+
+        .success-message i {
+            font-size: 4rem;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .form-container { padding: 30px 20px; }
+            .form-header h1 { font-size: 1.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="form-container" id="formContainer">
+    <div class="form-header">
+        <img src="imagenes/logo.png" alt="Logo NEXO">
+        <h1>Solicitud de Servicios</h1>
+        <p>Complete el formulario y nos pondremos en contacto</p>
+    </div>
+
+    <!-- Indicador de pasos -->
+    <div class="progress-steps">
+        <div class="step active" id="step1">
+            <div class="step-number">1</div>
+            <span class="step-label">Tipo</span>
+        </div>
+        <div class="step" id="step2">
+            <div class="step-number">2</div>
+            <span class="step-label">Datos</span>
+        </div>
+        <div class="step" id="step3">
+            <div class="step-number">3</div>
+            <span class="step-label">Servicios</span>
+        </div>
+    </div>
+
+    <!-- Formulario -->
+    <form id="formularioSolicitud" action="https://formspree.io/f/mdayjvrk" method="POST">
+        
+        <!-- Paso 1: Tipo de cliente -->
+        <div class="form-section active" id="section1">
+            <div class="form-group">
+                <label for="tipoCliente">Tipo de cliente <span class="required">*</span></label>
+                <select id="tipoCliente" name="tipoCliente" required>
+                    <option value="">Seleccione una opción...</option>
+                    <option value="Persona Natural">Persona Natural</option>
+                    <option value="TCP">TCP (Trabajador por Cuenta Propia)</option>
+                    <option value="Mipyme">Mipyme</option>
+                    <option value="Empresa">Empresa</option>
+                </select>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-primary" id="btnSiguiente1">Siguiente <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Paso 2: Datos específicos -->
+        <div class="form-section" id="section2">
+            <!-- Campos dinámicos se inyectarán aquí -->
+            <div id="camposDinamicos"></div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-outline" id="btnAnterior2"><i class="fas fa-arrow-left"></i> Anterior</button>
+                <button type="button" class="btn btn-primary" id="btnSiguiente2">Siguiente <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </div>
+
+        <!-- Paso 3: Servicios y comentarios -->
+        <div class="form-section" id="section3">
+            <div class="form-group">
+                <label>Servicios de interés (puede marcar varios)</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 400;">
+                        <input type="checkbox" name="servicios" value="Marketing Digital"> Marketing Digital
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 400;">
+                        <input type="checkbox" name="servicios" value="Diseño Visual / Branding"> Diseño Visual
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 400;">
+                        <input type="checkbox" name="servicios" value="Diseño Web"> Diseño Web
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 400;">
+                        <input type="checkbox" name="servicios" value="Optimización de Espacio Comercial"> Espacio Comercial
+                    </label>
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 400;">
+                        <input type="checkbox" name="servicios" value="Otro"> Otro
+                    </label>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="comentarios">Comentarios adicionales</label>
+                <textarea id="comentarios" name="comentarios" rows="4" placeholder="Detalles sobre su proyecto, necesidades específicas..."></textarea>
+            </div>
+            <div class="btn-group">
+                <button type="button" class="btn btn-outline" id="btnAnterior3"><i class="fas fa-arrow-left"></i> Anterior</button>
+                <button type="submit" class="btn btn-primary" id="btnEnviar">Enviar solicitud <i class="fas fa-paper-plane"></i></button>
+            </div>
+        </div>
+
+    </form>
+
+    <!-- Mensaje de éxito -->
+    <div class="success-message" id="successMessage">
+        <i class="fas fa-check-circle"></i>
+        <h2>¡Solicitud enviada con éxito!</h2>
+        <p>Nos pondremos en contacto contigo pronto.</p>
+        <button class="btn btn-primary" onclick="location.reload()" style="margin-top:20px;">Nueva solicitud</button>
+    </div>
+</div>
+
+<script>
+    // Campos según tipo de cliente
+    const camposPorTipo = {
+        'Persona Natural': `
+            <div class="conditional-fields">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo <span class="required">*</span></label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Ej: Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="ci">Carnet de Identidad <span class="required">*</span></label>
+                    <input type="text" id="ci" name="ci" required placeholder="Ej: 12345678901">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono <span class="required">*</span></label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="+53 5XXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección</label>
+                    <input type="text" id="direccion" name="direccion" placeholder="Calle, número, ciudad">
+                </div>
+                <div class="form-group">
+                    <label for="actividad">Actividad principal <span class="required">*</span></label>
+                    <input type="text" id="actividad" name="actividad" required placeholder="Ej: Venta de ropa, servicios de fontanería...">
+                </div>
+                <div class="form-group">
+                    <label for="conocio">¿Cómo nos conoció?</label>
+                    <select id="conocio" name="conocio">
+                        <option value="">Seleccione...</option>
+                        <option value="Redes sociales">Redes sociales</option>
+                        <option value="Recomendación">Recomendación</option>
+                        <option value="Publicidad">Publicidad</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+            </div>
+        `,
+        'TCP': `
+            <div class="conditional-fields">
+                <div class="form-group">
+                    <label for="nombre">Nombre completo del titular <span class="required">*</span></label>
+                    <input type="text" id="nombre" name="nombre" required placeholder="Nombre y apellidos">
+                </div>
+                <div class="form-group">
+                    <label for="ci">Carnet de Identidad <span class="required">*</span></label>
+                    <input type="text" id="ci" name="ci" required placeholder="Ej: 12345678901">
+                </div>
+                <div class="form-group">
+                    <label for="licencia">Número de licencia TCP <span class="required">*</span></label>
+                    <input type="text" id="licencia" name="licencia" required placeholder="Número de licencia">
+                </div>
+                <div class="form-group">
+                    <label for="nombreNegocio">Nombre del negocio <span class="required">*</span></label>
+                    <input type="text" id="nombreNegocio" name="nombreNegocio" required placeholder="Nombre comercial">
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono <span class="required">*</span></label>
+                    <input type="tel" id="telefono" name="telefono" required placeholder="+53 5XXXXXXX">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email" placeholder="correo@ejemplo.com">
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección del negocio</label>
+                    <input type="text" id="direccion" name="direccion" placeholder="Dirección completa">
+                </div>
+                <div class="form-group">
+                    <label for="actividad">Actividad principal <span class="required">*</span></label>
+                    <input type="text" id="actividad" name="actividad" required placeholder="Ej: Elaboración de alimentos, reparación de calzado...">
+                </div>
+            </div>
+        `,
+        'Mipyme': `
+            <div class="conditional-fields">
+                <div class="form-group">
+                    <label for="nombreEmpresa">Nombre de la empresa <span class="required">*</span></label>
+                    <input type="text" id="nombreEmpresa" name="nombreEmpresa" required placeholder="Razón social">
+                </div>
+                <div class="form-group">
+                    <label for="registroMercantil">Número de registro mercantil <span class="required">*</span></label>
+                    <input type="text" id="registroMercantil" name="registroMercantil" required>
+                </div>
+                <div class="form-group">
+                    <label for="representante">Nombre del representante legal <span class="required">*</span></label>
+                    <input type="text" id="representante" name="representante" required>
+                </div>
+                <div class="form-group">
+                    <label for="ciRepresentante">Carnet de Identidad del representante <span class="required">*</span></label>
+                    <input type="text" id="ciRepresentante" name="ciRepresentante" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono <span class="required">*</span></label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección fiscal</label>
+                    <input type="text" id="direccion" name="direccion">
+                </div>
+                <div class="form-group">
+                    <label for="actividad">Actividad principal <span class="required">*</span></label>
+                    <input type="text" id="actividad" name="actividad" required>
+                </div>
+                <div class="form-group">
+                    <label for="empleados">Cantidad aproximada de empleados</label>
+                    <input type="number" id="empleados" name="empleados" min="1" placeholder="Ej: 5">
+                </div>
+            </div>
+        `,
+        'Empresa': `
+            <div class="conditional-fields">
+                <div class="form-group">
+                    <label for="razonSocial">Razón social <span class="required">*</span></label>
+                    <input type="text" id="razonSocial" name="razonSocial" required>
+                </div>
+                <div class="form-group">
+                    <label for="registroMercantil">Número de registro mercantil <span class="required">*</span></label>
+                    <input type="text" id="registroMercantil" name="registroMercantil" required>
+                </div>
+                <div class="form-group">
+                    <label for="nit">NIT <span class="required">*</span></label>
+                    <input type="text" id="nit" name="nit" required>
+                </div>
+                <div class="form-group">
+                    <label for="representante">Nombre del representante legal <span class="required">*</span></label>
+                    <input type="text" id="representante" name="representante" required>
+                </div>
+                <div class="form-group">
+                    <label for="telefono">Teléfono <span class="required">*</span></label>
+                    <input type="tel" id="telefono" name="telefono" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo electrónico</label>
+                    <input type="email" id="email" name="email">
+                </div>
+                <div class="form-group">
+                    <label for="direccion">Dirección fiscal</label>
+                    <input type="text" id="direccion" name="direccion">
+                </div>
+                <div class="form-group">
+                    <label for="actividad">Actividad principal / Sector económico <span class="required">*</span></label>
+                    <input type="text" id="actividad" name="actividad" required>
+                </div>
+                <div class="form-group">
+                    <label for="tamano">Tamaño de la empresa</label>
+                    <select id="tamano" name="tamano">
+                        <option value="">Seleccione...</option>
+                        <option value="Micro">Micro</option>
+                        <option value="Pequeña">Pequeña</option>
+                        <option value="Mediana">Mediana</option>
+                        <option value="Grande">Grande</option>
+                    </select>
+                </div>
+            </div>
+        `
+    };
+
+    // Elementos
+    const tipoSelect = document.getElementById('tipoCliente');
+    const camposDinamicos = document.getElementById('camposDinamicos');
+    const btnSiguiente1 = document.getElementById('btnSiguiente1');
+    const btnAnterior2 = document.getElementById('btnAnterior2');
+    const btnSiguiente2 = document.getElementById('btnSiguiente2');
+    const btnAnterior3 = document.getElementById('btnAnterior3');
+    const form = document.getElementById('formularioSolicitud');
+    const formContainer = document.getElementById('formContainer');
+    const successMessage = document.getElementById('successMessage');
+
+    // Navegación de pasos
+    function mostrarPaso(paso) {
+        document.querySelectorAll('.form-section').forEach(s => s.classList.remove('active'));
+        document.getElementById('section' + paso).classList.add('active');
+        
+        // Actualizar indicador
+        document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+        document.getElementById('step' + paso).classList.add('active');
+    }
+
+    // Paso 1 -> 2
+    btnSiguiente1.addEventListener('click', () => {
+        if (!tipoSelect.value) {
+            alert('Por favor seleccione un tipo de cliente.');
+            return;
+        }
+        // Llenar campos según tipo
+        const tipo = tipoSelect.value;
+        camposDinamicos.innerHTML = camposPorTipo[tipo] || '';
+        mostrarPaso(2);
+    });
+
+    // Paso 2 -> 3
+    btnSiguiente2.addEventListener('click', () => {
+        // Validar campos requeridos visibles
+        const inputsRequeridos = camposDinamicos.querySelectorAll('[required]');
+        let valido = true;
+        inputsRequeridos.forEach(input => {
+            if (!input.value.trim()) {
+                input.style.borderColor = 'red';
+                valido = false;
+            } else {
+                input.style.borderColor = '';
+            }
+        });
+        if (!valido) {
+            alert('Complete todos los campos obligatorios.');
+            return;
+        }
+        mostrarPaso(3);
+    });
+
+    // Botones Anterior
+    btnAnterior2.addEventListener('click', () => mostrarPaso(1));
+    btnAnterior3.addEventListener('click', () => mostrarPaso(2));
+
+    // Envío del formulario
+    form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('btnEnviar');
+        btn.textContent = 'Enviando...';
+        btn.disabled = true;
+
+        // Enviar con fetch para evitar redirección
+        const formData = new FormData(form);
+        try {
+            await fetch(form.action, {
+                method: 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+            // Mostrar éxito
+            form.style.display = 'none';
+            document.querySelector('.progress-steps').style.display = 'none';
+            successMessage.style.display = 'block';
+        } catch (error) {
+            alert('Hubo un error. Intente de nuevo o contáctenos por WhatsApp.');
+            btn.textContent = 'Enviar solicitud';
+            btn.disabled = false;
+        }
+    });
+</script>
+</body>
+</html>
